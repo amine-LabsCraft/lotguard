@@ -1,0 +1,44 @@
+# Contrat de livraison V2. La version de format reste 1.
+version: 1
+dataset: orders
+checks:
+  - id: order_present
+    kind: required
+    column: order_id
+    severity: error
+
+  - id: order_once
+    kind: unique
+    column: order_id
+    severity: error
+
+  - id: known_status
+    kind: allowed
+    column: status
+    values: [paid, pending, refunded]
+    severity: error
+
+  - id: channel_listed
+    kind: allowed
+    column: channel
+    values:
+      - web
+      - store
+    severity: warn
+
+  # Montants en centimes entiers, bornes incluses.
+  - id: amount_valid
+    kind: range
+    column: amount_cents
+    min: 0
+    max: 50000
+    severity: error
+
+  # Le référentiel est cherché à côté du CSV contrôlé.
+  - id: customer_exists
+    kind: foreign_key
+    column: customer_id
+    reference:
+      file: customers.csv
+      column: customer_id
+    severity: error

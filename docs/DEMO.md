@@ -38,7 +38,7 @@ Remove-Item $essai
 
 « Même commande, même position signalée. Avec `warn`, le code est 0. Avec `error`, il devient 1. »
 
-**80 à 90 s, la preuve.** « Une recette figée de 26 cas et des tests ciblés vérifient ces décisions. Le même contrôle est prêt pour GitHub Actions. »
+**80 à 90 s, la preuve.** « Une recette figée de 26 cas et des tests ciblés vérifient ces décisions. Le même contrôle tourne sur GitHub Actions. »
 
 ## Extrait du résultat observé
 
@@ -68,13 +68,13 @@ Les listes sont ici sur une seule ligne pour la lecture.
 
 ## Limite à annoncer
 
-Le lot et le référentiel sont chargés entièrement en mémoire. C'est un choix adapté à de petits fichiers. Pour de gros volumes, il faudrait traiter le lot en flux, sachant que `unique` devrait quand même retenir les identifiants déjà vus. Le workflow GitHub est écrit et validé, mais pas encore exécuté à distance.
+Le lot et le référentiel sont chargés entièrement en mémoire. C'est un choix adapté à de petits fichiers. Pour de gros volumes, il faudrait traiter le lot en flux, sachant que `unique` devrait quand même retenir les identifiants déjà vus.
 
 ## Phrase CV
 
-> Projet d'apprentissage LotGuard : contrôle qualité de lots CSV piloté par des contrats YAML 1.2 (Python 3.12, JSON Schema, pytest). Cinq types de règles, trois codes de sortie exploitables en CI, 92 cas de test dont une recette de 26 cas, workflow GitHub Actions préparé.
+> Projet d'apprentissage LotGuard : contrôle qualité de lots CSV piloté par des contrats YAML 1.2 (Python 3.12, JSON Schema, pytest). Cinq types de règles, trois codes de sortie exploitables en CI, 92 cas de test dont une recette de 26 cas, contrôle automatique avec GitHub Actions.
 
-Les 92 cas se décomposent en 66 tests rapides et 26 cas de recette. Sous Windows, 89 réussissent et 3 sont ignorés, faute de droit de créer des liens symboliques. Adapter la phrase à ce que l'on sait expliquer sans notes, et indiquer si on le demande que le projet a été réalisé avec un assistant.
+Les 92 cas se décomposent en 66 tests rapides et 26 cas de recette. Sous Windows, 89 réussissent et 3 sont ignorés, faute de droit de créer des liens symboliques. Sur GitHub, sous Ubuntu, 91 réussissent et 1 est ignoré, car il est propre à Windows. Adapter la phrase à ce que l'on sait expliquer sans notes, et indiquer si on le demande que le projet a été réalisé avec un assistant.
 
 ## Trois questions d'entretien
 

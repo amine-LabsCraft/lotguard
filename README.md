@@ -67,7 +67,7 @@ Le dernier code 1 est attendu : c'est une décision, pas une panne. Dans le rapp
 | `uv run --locked python tools/check.py docs` | Structure du guide et de ses figures |
 | `uv run --locked python tools/check.py final` | Livraison complète : supports, Ruff, tests, recette, livrables et guide |
 
-Sous Windows sans privilège, trois tests rapides sur les liens symboliques sont ignorés. Le [workflow](.github/workflows/ci.yml) reprend le contrôle `final` à chaque push et pull request. Il est prêt, mais n'a pas encore été exécuté sur GitHub.
+Sous Windows sans privilège, trois tests rapides sur les liens symboliques sont ignorés. Le [workflow](.github/workflows/ci.yml) reprend le contrôle `final` à chaque push et pull request. Sa première exécution sur GitHub, sous Ubuntu, a réussi : ces trois tests y passent.
 
 ## Limites
 

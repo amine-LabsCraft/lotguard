@@ -39,7 +39,7 @@ La première commande installe exactement les versions inscrites dans `uv.lock`.
 | `tests/` | Tests rapides |
 | `mission/recette.py` | Recette figée de 26 cas |
 | `tools/check.py` | Contrôles `base`, `docs` et `final` |
-| `.github/workflows/ci.yml` | Contrôle automatique prévu sur GitHub |
+| `.github/workflows/ci.yml` | Contrôle automatique sur GitHub |
 
 ## Codes de sortie
 
@@ -234,7 +234,7 @@ uv sync --locked
 uv run --locked python tools/check.py final
 ```
 
-Résultat observé en local, sous Windows : la dernière ligne est `LotGuard final OK`. Le workflow a aussi été validé avec le schéma public des workflows GitHub. **Il n'a pas été exécuté sur GitHub**, car le projet n'est pas publié.
+Résultat observé en local, sous Windows : la dernière ligne est `LotGuard final OK`. Résultat observé sur GitHub, sous Ubuntu, lors de la [première exécution](https://github.com/amine-LabsCraft/lotguard/actions/runs/51670621601) : `65 passed, 1 skipped`, puis `26 passed` et `LotGuard final OK`. Les tests de liens symboliques, ignorés sous Windows, passent sous Linux. Le test ignoré est celui de la jonction, propre à Windows.
 
 **Erreur fréquente** : ajouter `continue-on-error: true` pour obtenir un job vert. L'échec serait masqué. Correction : lire la première étape rouge, reproduire la même commande en local, puis corriger la cause.
 
@@ -349,8 +349,7 @@ Chaque diagnostic ci-dessous a été reproduit avec `contracts/release.yaml` ou 
 - Un lot et un contrat sont contrôlés à la fois. LotGuard ne charge rien dans un entrepôt.
 - Les montants sont des centimes entiers. Les remboursements négatifs, les devises et les décimales ne sont pas gérés.
 - Les messages de validation du schéma viennent de la bibliothèque `jsonschema` et restent en anglais.
-- Sous Windows sans privilège, trois tests de liens symboliques sont ignorés. Le refus d'un lien sortant y est vérifié avec une jonction.
-- Le workflow n'a pas encore tourné sur GitHub.
+- Sous Windows sans privilège, trois tests de liens symboliques sont ignorés. Le refus d'un lien sortant y est vérifié avec une jonction. La CI exécute ces trois tests sous Linux.
 
 ## Exercice corrigé
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 740" role="img" aria-labelledby="t d">
 <title id="t">Intégration continue : les mêmes contrôles à chaque proposition</title>
-<desc id="d">Un push ou une pull request déclenche un runner Ubuntu qui récupère le dépôt, installe uv, installe les dépendances verrouillées puis lance check.py final. Un échec arrête la suite. Les commandes ont été vérifiées localement, le workflow n&#x27;a pas été exécuté sur GitHub.</desc>
+<desc id="d">Un push ou une pull request déclenche un runner Ubuntu qui récupère le dépôt, installe uv, installe les dépendances verrouillées puis lance check.py final. Un échec arrête la suite. Les commandes ont réussi en local sous Windows et sur GitHub sous Ubuntu.</desc>
 <style>text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#1e293b}.m{font-family:Consolas,Menlo,'DejaVu Sans Mono',monospace}.b{font-weight:700}</style>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
 <rect width="1180" height="740" fill="#ffffff"/>
@@ -64,7 +64,7 @@
 <rect x="30" y="622" width="545" height="90" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
 <text x="44" y="659.7" font-size="16" class="b" style="fill:#14532d" xml:space="preserve">En local : exécuté</text>
 <text x="44" y="685.7" font-size="16" style="fill:#14532d" xml:space="preserve">Mêmes commandes uv, sous Windows</text>
-<rect x="605" y="622" width="545" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="619" y="659.7" font-size="16" class="b" style="fill:#78350f" xml:space="preserve">Sur GitHub : prévu, pas encore exécuté</text>
-<text x="619" y="685.7" font-size="16" style="fill:#78350f" xml:space="preserve">Il faudra publier le dépôt pour l&#x27;observer</text>
+<rect x="605" y="622" width="545" height="90" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="619" y="659.7" font-size="16" class="b" style="fill:#14532d" xml:space="preserve">Sur GitHub : exécuté automatiquement</text>
+<text x="619" y="685.7" font-size="16" style="fill:#14532d" xml:space="preserve">Première exécution réussie, sous Ubuntu</text>
 </svg>

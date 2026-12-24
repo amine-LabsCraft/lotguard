@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d">
+<title id="t">Le bon de contrôle du lot incident</title>
+<desc id="d">Une imprimante sort le résultat de incident.csv : order_present 3, order_once 2, known_status 3, channel_listed 4 en avertissement, amount_valid 2, 4 et 5, customer_exists 2. Huit écarts, quatre commandes, code 1. Un tampon Bloqué est apposé.</desc>
+<style>
+text{font-family:Bahnschrift,'DIN Alternate','Roboto Condensed','Arial Narrow',Arial,sans-serif}
+.m text{font-family:Consolas,Menlo,'DejaVu Sans Mono',monospace;font-size:20px;fill:#12343f}
+.tampon{transform-box:fill-box;transform-origin:center;transform:rotate(-9deg)}
+@keyframes imprime{0%{transform:translateY(-416px)}40%,94%{transform:translateY(0)}100%{transform:translateY(430px)}}
+@keyframes frappe{0%,44%{opacity:0;transform:rotate(-9deg) scale(2.1)}47%,94%{opacity:1;transform:rotate(-9deg) scale(1)}100%{opacity:1;transform:rotate(-9deg) translateY(430px)}}
+@keyframes voyant{0%,40%{fill:#f2b705}41%,100%{fill:#1b7f52}}
+@keyframes note{0%,49%{opacity:0}53%,95%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+.papier{animation:imprime 16s steps(26,end) infinite both}
+.tampon{animation:frappe 16s cubic-bezier(.5,0,.9,.5) infinite both}
+.voyant{animation:voyant 16s linear infinite both}
+.note{animation:note 16s linear infinite both}
+}
+</style>
+<defs><clipPath id="fente"><path d="M0 72H1200V500H0z"/></clipPath></defs>
+<rect width="1200" height="500" rx="14" fill="#1f5a6b"/>
+<g clip-path="url(#fente)">
+<g class="papier">
+<path d="M80 72H600V474l-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12-13 12-13-12z" fill="#fff"/>
+<text x="110" y="122" font-size="29" font-weight="700" fill="#12343f">Bon de contrôle</text>
+<g class="m"><text x="110" y="156">incident.csv</text><text x="570" y="156" text-anchor="end">5 commandes</text>
+<path d="M110 172H570" stroke="#12343f" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="110" y="204">order_present</text><text x="570" y="204" text-anchor="end">3</text>
+<text x="110" y="234">order_once</text><text x="570" y="234" text-anchor="end">2</text>
+<text x="110" y="264">known_status</text><text x="570" y="264" text-anchor="end">3</text>
+<text x="110" y="294">channel_listed (warn)</text><text x="570" y="294" text-anchor="end">4</text>
+<text x="110" y="324">amount_valid</text><text x="570" y="324" text-anchor="end">2, 4, 5</text>
+<text x="110" y="354">customer_exists</text><text x="570" y="354" text-anchor="end">2</text>
+<path d="M110 372H570" stroke="#12343f" stroke-width="2" stroke-dasharray="6 6"/></g>
+<text x="110" y="412" font-size="27" font-weight="700" fill="#c6362c">fail, code 1</text>
+<text x="110" y="444" font-size="20" fill="#12343f">8 écarts</text>
+</g>
+<g class="tampon"><rect x="318" y="386" width="246" height="68" rx="6" fill="#fff" fill-opacity=".85" stroke="#c6362c" stroke-width="6"/><text x="441" y="434" font-size="42" font-weight="700" fill="#c6362c" text-anchor="middle">Bloqué</text></g>
+</g>
+<rect x="50" y="28" width="580" height="50" rx="8" fill="#0c262e"/><path d="M72 72H608" stroke="#000" stroke-width="5"/>
+<circle class="voyant" cx="600" cy="50" r="8" fill="#1b7f52"/><text x="76" y="59" font-size="20" fill="#cfe0e2">python -m lotguard</text>
+<g class="note">
+<text x="690" y="128" font-size="35" font-weight="700" fill="#fff">8 écarts, mais 4 commandes</text>
+<g font-size="21" fill="#e6f0f0">
+<text x="690" y="178">Chaque chiffre est une position dans le lot.</text>
+<text x="690" y="212">Le 2 revient trois fois : un doublon,</text>
+<text x="690" y="242">un montant de -5 et un client inconnu.</text>
+<text x="690" y="272">Une commande à corriger, pas trois.</text>
+<text x="690" y="330">Le bon ne recopie aucune donnée client.</text>
+</g></g>
+</svg>

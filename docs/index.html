@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LotGuard, le simulateur</title>
+<meta name="description" content="Modifier un contrat YAML et voir si le lot de commandes entre dans l'entrepôt.">
+<style>
+:root{color-scheme:light;--ciel:#d5e3e3;--encre:#12343f;--nuit:#0c262e;--tole:#1f5a6b;--jaune:#f2b705;--vert:#1b7f52;--rouge:#c6362c;--violet:#5b3e8c;
+--titre:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",Arial,sans-serif;--texte:"Segoe UI",system-ui,sans-serif;--code:Consolas,Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--encre);font:17px/1.5 var(--texte)}
+h1,h2,button,.panneau{font-family:var(--titre)}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:0}
+h2{font-size:1.5rem;line-height:1.2;margin:0 0 .3rem}
+p{margin:0 0 1rem;max-width:68ch}
+a{color:var(--tole)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.quai{background:var(--ciel);position:relative;overflow:hidden}
+.intro,main,footer{max-width:1200px;margin:auto;padding:0 20px}
+.intro{padding-top:28px;display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:end}
+.intro p{font-size:1.15rem;margin:.5rem 0 0}
+.lots{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.lots legend{padding:0 0 6px}
+.lots label{cursor:pointer;position:relative}
+.lots input{position:absolute;opacity:0;inset:0}
+.lots span{display:block;padding:9px 14px;border:2px solid var(--encre);border-radius:4px;font:700 .95rem var(--code);background:#fff}
+.lots input:checked+span{background:var(--encre);color:#fff}
+.lots input:focus-visible+span{outline:3px solid var(--violet);outline-offset:2px}
+.scene{display:block;width:100%;height:auto;max-width:1200px;margin:0 auto;overflow:visible}
+.scene text{font-family:var(--titre)}
+.scene .nom{font-family:var(--code)}
+.caisse{transform:translateX(545px);transition:transform .9s cubic-bezier(.45,0,.3,1)}
+.bras{transform-box:view-box;transform-origin:790px 196px;transition:transform .35s ease-in-out}
+.scene[data-code="0"] .caisse{transform:translateX(985px);transition-delay:.25s}
+.scene[data-code="0"] .bras{transform:rotate(76deg)}
+.scene.arrivee .caisse{transform:translateX(-190px);transition:none}
+.scene.arrivee .bras{transform:none;transition:none}
+.fond,.contour{transition:fill .25s,stroke .25s}
+.pass{--etat:var(--vert);--sur:#fff}.warn{--etat:var(--jaune);--sur:var(--encre)}.fail{--etat:var(--rouge);--sur:#fff}.stop{--etat:var(--violet);--sur:#fff}
+.fond{fill:var(--etat)}.sur{fill:var(--sur)}.contour{stroke:var(--etat)}
+.essais{background:var(--encre);color:#fff}
+.essais div{max-width:1200px;margin:auto;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+button{font-size:1.05rem;padding:9px 14px;border-radius:4px;border:2px solid #fff;background:transparent;color:inherit;cursor:pointer}
+.essais button:hover{background:#fff;color:var(--encre)}
+.essais .raz{margin-left:auto;border-color:transparent;text-decoration:underline}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;padding-top:36px;padding-bottom:40px}
+main>section{min-width:0}
+.yaml{font:15px/1.75 var(--code);border-left:6px solid var(--tole);padding-left:14px;overflow-x:auto;white-space:pre}
+.regle{padding:2px 6px;border-radius:3px}
+.regle.ko{background:#fbe6e4}.regle.alerte{background:#fdf1cc}
+.regle output{font:700 .9rem var(--texte);white-space:normal}
+.yaml input,.yaml select{font:inherit;color:inherit;border:0;border-bottom:2px solid var(--tole);background:#e9f1f1;padding:0 5px;border-radius:3px 3px 0 0}
+.yaml input{width:10ch}.yaml input.long{width:18ch}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{text-align:left;font:700 .82rem var(--code);padding:6px 4px}
+td{padding:3px;border-top:1px solid #c4d5d6;vertical-align:middle}
+td:first-child{font-weight:700;padding-right:8px}
+td input{width:100%;min-width:74px;font:15px var(--code);color:inherit;padding:7px 6px;border:2px solid transparent;background:#eef4f4;border-radius:3px}
+td input.ko{border-color:var(--rouge);background:#fbe6e4;font-weight:700}
+td input.alerte{border-color:#b97700;background:#fdf1cc;font-weight:700}
+.bilan{list-style:none;padding:0;margin:14px 0 26px}
+.bilan li{padding:3px 0}
+.ref{display:flex;gap:8px;align-items:baseline;margin:0 0 14px}
+pre{margin:0;padding:16px;background:var(--nuit);color:#e6f0f0;font:14px/1.5 var(--code);overflow:auto;max-height:420px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{border-top:1px solid #c4d5d6;padding-top:18px;padding-bottom:40px;font-size:.95rem}
+@media (max-width:900px){main,.intro{grid-template-columns:minmax(0,1fr)}main{gap:32px}.essais .raz{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.caisse,.bras,.fond,.contour{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="quai">
+  <div class="intro">
+    <div><h1>LotGuard</h1><p>Modifiez le contrat YAML ou les commandes : la barrière décide si le lot entre dans l'entrepôt.</p></div>
+    <fieldset class="lots"><legend>Lot à contrôler</legend>
+      <label><input type="radio" name="lot" value="clean"><span>clean.csv</span></label>
+      <label><input type="radio" name="lot" value="warning"><span>warning.csv</span></label>
+      <label><input type="radio" name="lot" value="incident" checked><span>incident.csv</span></label>
+    </fieldset>
+  </div>
+  <svg class="scene fail" viewBox="0 0 1200 290" aria-hidden="true">
+    <path d="M930 266V100L1065 44L1200 100V266z" fill="#1f5a6b"/><rect x="962" y="138" width="238" height="128" fill="#0c262e"/>
+    <text x="1065" y="126" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Entrepôt de données</text>
+    <path d="M-2400 278H3600" stroke="#0c262e" stroke-width="24"/><path d="M-2400 272H3600" stroke="#7fa3ab" stroke-width="5" stroke-dasharray="4 20"/>
+    <g class="caisse"><rect class="contour" y="166" width="168" height="93" rx="4" fill="#fff" stroke-width="5"/><path class="contour" d="M0 190H168" stroke-width="3"/><text id="nom" class="nom" x="84" y="222" font-size="19" font-weight="700" fill="#12343f" text-anchor="middle"></text><text id="detail" x="84" y="246" font-size="17" fill="#12343f" text-anchor="middle"></text></g>
+    <rect x="776" y="182" width="28" height="84" fill="#12343f"/><path d="M790 122V182" stroke="#12343f" stroke-width="10"/>
+    <g class="bras"><rect x="724" y="188" width="66" height="16" fill="#fff" stroke="#12343f" stroke-width="2"/><path d="M728 189h14l-8 14h-10zM758 189h14l-8 14h-14z" fill="#c6362c"/></g>
+    <circle cx="790" cy="196" r="11" fill="#f2b705" stroke="#12343f" stroke-width="3"/>
+    <rect class="fond" x="480" y="12" width="420" height="114" rx="6" stroke="#12343f" stroke-width="6"/>
+    <text id="p1" class="sur" x="690" y="64" font-size="42" font-weight="700" text-anchor="middle"></text><text id="p2" class="sur" x="690" y="102" font-size="22" text-anchor="middle"></text>
+  </svg>
+</header>
+<nav class="essais" aria-label="Essais guidés"><div>
+  <span>À essayer :</span>
+  <button type="button" data-essai="mobile">Bloquer le canal mobile</button>
+  <button type="button" data-essai="type">Mettre min entre guillemets</button>
+  <button type="button" data-essai="corrige">Corriger tout le lot incident</button>
+  <button type="button" class="raz" data-essai="raz">Tout remettre à zéro</button>
+</div></nav>
+<main>
+  <section aria-labelledby="h-yaml"><h2 id="h-yaml">Le contrat</h2><p>Les champs soulignés se modifient, comme dans <code>contracts/release.yaml</code>.</p><div class="yaml" id="yaml"></div></section>
+  <section aria-labelledby="h-lot"><h2 id="h-lot">Le lot</h2><p>Chaque cellule se modifie. Une cellule encadrée enfreint au moins une règle.</p>
+    <div class="defile"><table><thead><tr id="tete"></tr></thead><tbody id="corps"></tbody></table></div>
+    <ul class="bilan" id="bilan"></ul>
+    <label class="ref"><input type="checkbox" id="ref" checked> <span><code>customers.csv</code> est présent à côté du lot (clients C01, C02 et C03)</span></label>
+    <h2>Ce que renvoie la commande</h2><p id="resume" role="status"></p><pre id="sortie" tabindex="0" aria-label="Sortie de la commande"></pre>
+  </section>
+</main>
+<footer><p>Cette page est une simulation pédagogique : elle recopie les règles en JavaScript et rien n'est envoyé. Le contrôle réel est fait par <a href="https://github.com/amine-LabsCraft/lotguard">le programme Python</a>. Les données sont fictives.</p></footer>
+<script id="moteur">
+/* Copie pédagogique de lotguard/config.py et lotguard/engine.py. Aucune dépendance. */
+const Moteur = (() => {
+  class Refus extends Error {}
+  const COLONNES = ["order_id", "customer_id", "amount_cents", "status", "channel"];
+  // Lire un scalaire YAML 1.2 simple, avec son type.
+  function scalaire(texte) {
+    const t = texte.trim();
+    if (/^(~|null|Null|NULL)?$/.test(t)) return { t: "null" };
+    if (/^"[^"\\]*"$|^'[^']*'$/.test(t)) return { t: "str", v: t.slice(1, -1) };
+    if (/^(true|True|TRUE|false|False|FALSE)$/.test(t)) return { t: "bool", v: /^t/i.test(t) };
+    if (/^-?[0-9]{1,30}$/.test(t)) return { t: "int", v: BigInt(t) };
+    if (/^-?[0-9]{1,15}\.[0-9]{0,6}$/.test(t)) return { t: "float", v: Number(t) };
+    if (/^[A-Za-zÀ-ÿ_][\wÀ-ÿ -]*$/.test(t)) return { t: "str", v: t };
+    throw new Refus("cette écriture YAML dépasse ce que la simulation sait lire");
+  }
+  // Afficher une valeur comme Python, pour retrouver les mêmes diagnostics.
+  const repr = (x) => x.t === "null" ? "None" : x.t === "bool" ? (x.v ? "True" : "False")
+    : x.t === "str" ? (x.v.includes("'") ? `"${x.v}"` : `'${x.v}'`)
+    : x.t === "float" && Number.isInteger(x.v) ? (Object.is(x.v, -0) ? "-0.0" : x.v.toFixed(1)) : String(x.v);
+  const cle = (x) => x.t === "int" || x.t === "float" ? "n" + Number(x.v) : x.t + x.v;
+  function valider(c) {
+    const brut = c.values.trim();
+    const valeurs = brut ? brut.split(",").map(scalaire) : [];
+    const ou = "$.checks[3].values";
+    if (!valeurs.length) throw new Refus(`${ou} — [] should be non-empty`);
+    if (new Set(valeurs.map(cle)).size < valeurs.length)
+      throw new Refus(`${ou} — [${valeurs.map(repr).join(", ")}] has non-unique elements`);
+    valeurs.forEach((x, i) => {
+      if (x.t !== "str") throw new Refus(`${ou}[${i}] — ${repr(x)} is not of type 'string'`);
+      if (!/^\S(?:.*\S)?$/.test(x.v)) throw new Refus(`${ou}[${i}] — ${repr(x)} does not match '^\\\\S(?:.*\\\\S)?$'`);
+    });
+    const bornes = ["min", "max"].map((nom) => {
+      const x = scalaire(c[nom]), entier = x.t === "int" || (x.t === "float" && Number.isInteger(x.v));
+      if (!entier) throw new Refus(`$.checks[4].${nom} — ${repr(x)} is not of type 'integer'`);
+      if (x.v < 0) throw new Refus(`$.checks[4].${nom} — ${repr(x)} is less than the minimum of 0`);
+      return x;
+    });
+    if (bornes.some((x) => x.t !== "int")) throw new Refus("$.checks[4] — min et max doivent être des entiers YAML");
+    const [min, max] = bornes.map((x) => x.v);
+    if (min > max) throw new Refus(`$.checks[4] — min ${min} dépasse max ${max}`);
+    return { valeurs: valeurs.map((x) => x.v), min, max };
+  }
+  function controler(c, lignes, clients) {
+    let k;
+    try {
+      k = valider(c);
+      if (!clients) throw new Refus("customers.csv introuvable à côté du lot (le texte exact dépend du système)");
+    } catch (e) {
+      if (!(e instanceof Refus)) throw e;
+      return { code: 2, diagnostic: `Entrée invalide — ${e.message}` };
+    }
+    const col = (n) => lignes.map((l) => l[COLONNES.indexOf(n)].trim());
+    const positions = (n, mauvais) => col(n).flatMap((v, i, t) => mauvais(v, i, t) ? [i + 1] : []);
+    const failed = {
+      order_present: positions("order_id", (v) => !v),
+      order_once: positions("order_id", (v, i, t) => v && t.indexOf(v) < i),
+      known_status: positions("status", (v) => !["paid", "pending", "refunded"].includes(v)),
+      channel_listed: positions("channel", (v) => !k.valeurs.includes(v)),
+      amount_valid: positions("amount_cents", (v) => !/^[0-9]{1,18}$/.test(v) || BigInt(v) < k.min || BigInt(v) > k.max),
+      customer_exists: positions("customer_id", (v) => !clients.includes(v)),
+    };
+    const checks = Object.entries(failed).map(([id, failed_rows]) => ({ id, severity: c.severity[id], failed_rows }));
+    const niveaux = checks.filter((r) => r.failed_rows.length).map((r) => r.severity);
+    const status = niveaux.includes("error") ? "fail" : niveaux.length ? "warn" : "pass";
+    return { code: status === "fail" ? 1 : 0, rapport: { dataset: "orders", rows: lignes.length, status, checks } };
+  }
+  return { controler, COLONNES };
+})();
+</script>
+<script>
+const LOTS = {
+  clean: [["A01","C01","0","paid","web"],["A02","C02","1299","pending","store"],["A03","C03","50000","refunded","web"]],
+  warning: [["A01","C01","999","paid","mobile"]],
+  incident: [["A01","C01","1200","paid","web"],["A01","C99","-5","paid","store"],["","C02","42","unknown","web"],["A04","C03","50001","pending","mobile"],["A05","C01","12.5","refunded","web"]],
+};
+const CORRIGE = [["A01","C01","1200","paid","web"],["A02","C02","500","paid","store"],["A03","C02","42","pending","web"],["A04","C03","50000","pending","mobile"],["A05","C01","1250","refunded","web"]];
+const REGLES = [
+  ["order_present", "required", "order_id"], ["order_once", "unique", "order_id"], ["known_status", "allowed", "status"],
+  ["channel_listed", "allowed", "channel"], ["amount_valid", "range", "amount_cents"], ["customer_exists", "foreign_key", "customer_id"],
+];
+const depart = () => ({ values: "web, store", min: "0", max: "50000", severity: Object.fromEntries(REGLES.map(([id]) => [id, id === "channel_listed" ? "warn" : "error"])) });
+const $ = (s) => document.querySelector(s);
+const scene = $(".scene"), douce = matchMedia("(prefers-reduced-motion: reduce)");
+let contrat = depart(), lot = "incident", lignes;
+
+const champ = (nom, large) => `<input data-c="${nom}" aria-label="${nom}"${large ? ' class="long"' : ""} autocomplete="off" spellcheck="false">`;
+const option = { known_status: "\n    values: [paid, pending, refunded]", channel_listed: `\n    values: [${champ("values", 1)}]`,
+  amount_valid: `\n    min: ${champ("min")}\n    max: ${champ("max")}`, customer_exists: "\n    reference:\n      file: customers.csv\n      column: customer_id" };
+$("#yaml").innerHTML = "version: 1\ndataset: orders\nchecks:" + REGLES.map(([id, kind, col]) =>
+  `<div class="regle" data-r="${id}">  - id: ${id}\n    kind: ${kind}\n    column: ${col}${option[id] || ""}\n    severity: <select data-s="${id}" aria-label="severity de ${id}"><option>warn<option>error</select>  <output></output></div>`).join("");
+$("#tete").innerHTML = "<th>n°</th>" + Moteur.COLONNES.map((c) => `<th>${c}</th>`).join("");
+
+function remplir() {
+  document.querySelectorAll("[data-c]").forEach((e) => (e.value = contrat[e.dataset.c]));
+  document.querySelectorAll("[data-s]").forEach((e) => (e.value = contrat.severity[e.dataset.s]));
+  document.querySelector(`[name=lot][value=${lot}]`).checked = true;
+  const corps = $("#corps"); corps.replaceChildren();
+  lignes.forEach((ligne, i) => {
+    const tr = corps.insertRow(); tr.insertCell().textContent = i + 1;
+    ligne.forEach((v, j) => {
+      const e = document.createElement("input");
+      e.value = v; e.autocomplete = "off"; e.spellcheck = false;
+      e.setAttribute("aria-label", `${Moteur.COLONNES[j]}, enregistrement ${i + 1}`);
+      e.addEventListener("input", () => { lignes[i][j] = e.value; afficher(); });
+      tr.insertCell().append(e);
+    });
+  });
+}
+const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+function afficher() {
+  const r = Moteur.controler(contrat, lignes, $("#ref").checked ? ["C01", "C02", "C03"] : null);
+  const checks = r.rapport ? r.rapport.checks : [];
+  const etat = r.code === 2 ? "stop" : r.rapport.status;
+  const violations = checks.flatMap((c) => c.failed_rows), touchees = new Set(violations).size;
+  scene.classList.remove("pass", "warn", "fail", "stop"); scene.classList.add(etat); scene.dataset.code = r.code;
+  $("#nom").textContent = `${lot}.csv`; $("#detail").textContent = pluriel(lignes.length, "commande");
+  $("#p1").textContent = r.code === 2 ? "code 2" : `${etat}, code ${r.code}`;
+  $("#p2").textContent = { pass: "Aucun écart, on charge", warn: "On charge et on signale", fail: `Bloqué, ${pluriel(touchees, "commande")} en cause`, stop: "Entrée inexploitable, aucun verdict" }[etat];
+  document.querySelectorAll("[data-r]").forEach((e) => {
+    const c = checks.find((x) => x.id === e.dataset.r), n = c ? c.failed_rows : [];
+    e.classList.toggle("ko", n.length > 0 && c.severity === "error"); e.classList.toggle("alerte", n.length > 0 && c.severity === "warn");
+    e.querySelector("output").textContent = n.length ? `Signale : ${n.join(", ")}` : "";
+  });
+  const bilan = $("#bilan"); bilan.replaceChildren();
+  [...$("#corps").rows].forEach((tr, i) => {
+    const pour = checks.filter((c) => c.failed_rows.includes(i + 1));
+    [...tr.querySelectorAll("input")].forEach((e, j) => {
+      const ici = pour.filter((c) => REGLES.find((x) => x[0] === c.id)[2] === Moteur.COLONNES[j]);
+      const erreur = ici.some((c) => c.severity === "error");
+      e.classList.toggle("ko", erreur); e.classList.toggle("alerte", ici.length > 0 && !erreur);
+      e.setAttribute("aria-invalid", ici.length > 0);
+    });
+    if (pour.length) { const li = document.createElement("li"); li.textContent = `Enregistrement ${i + 1} : ${pour.map((c) => c.id).join(", ")}`; bilan.append(li); }
+  });
+  $("#resume").textContent = r.code === 2 ? "Code 2. stdout est vide, le diagnostic part sur stderr."
+    : `Code ${r.code}, statut ${etat}. ${violations.length ? `${pluriel(violations.length, "violation")} sur ${pluriel(touchees, "commande")}.` : "Aucune violation."}`;
+  $("#sortie").textContent = r.diagnostic || JSON.stringify(r.rapport, null, 2);
+}
+function arriver() {
+  if (douce.matches) return afficher();
+  scene.classList.add("arrivee"); afficher(); scene.getBoundingClientRect(); scene.classList.remove("arrivee");
+}
+function charger(nom, donnees = LOTS[nom]) { lot = nom; lignes = structuredClone(donnees); remplir(); arriver(); }
+document.querySelectorAll("[name=lot]").forEach((e) => e.addEventListener("change", () => charger(e.value)));
+$("#yaml").addEventListener("input", ({ target: e }) => {
+  if (e.dataset.c) contrat[e.dataset.c] = e.value; else contrat.severity[e.dataset.s] = e.value;
+  afficher();
+});
+$("#ref").addEventListener("change", afficher);
+const ESSAIS = {
+  mobile() { contrat = depart(); contrat.severity.channel_listed = "error"; charger("warning"); },
+  type() { contrat = depart(); contrat.min = '"0"'; charger("clean"); },
+  corrige() { contrat = depart(); charger("incident", CORRIGE); },
+  raz() { contrat = depart(); charger("incident"); },
+};
+document.querySelectorAll("[data-essai]").forEach((b) => b.addEventListener("click", () => { $("#ref").checked = true; ESSAIS[b.dataset.essai](); }));
+charger("incident");
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="257" height="142" viewBox="0 0 270 149" role="img" aria-label="Portfolio : Visiter mon site">
+<style>
+text{font-family:Bahnschrift,'DIN Alternate','Roboto Condensed','Arial Narrow',Arial,sans-serif}
+.e{transform-box:view-box;transform-origin:135px 6px}
+@keyframes b{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+@media (prefers-reduced-motion:no-preference){.e{animation:b 2.65s ease-in-out -0.8s infinite alternate}}
+</style>
+<g class="e">
+<path d="M135 6V50" stroke="#c6362c" stroke-width="5"/>
+<path d="M30 36H240L262 58V126a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10V58z" fill="#fff" stroke="#12343f" stroke-width="4" stroke-linejoin="round"/>
+<path d="M10 60H98V134H18a8 8 0 0 1-8-8z" fill="#1f5a6b"/>
+<circle cx="135" cy="50" r="7" fill="#f2b705" stroke="#12343f" stroke-width="4"/>
+<g><path d="M30 80H78V108H30zM44 80V72H64V80M30 93H78" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g>
+<text x="110" y="97" font-size="26" font-weight="700" fill="#12343f">Portfolio</text>
+<text x="110" y="121" font-size="16" fill="#12343f">Visiter mon site</text>
+</g>
+<circle cx="135" cy="6" r="5" fill="#f2b705" stroke="#12343f" stroke-width="2"/>
+</svg>

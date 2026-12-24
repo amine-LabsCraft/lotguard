@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-labelledby="t d">
+<title id="t">Un seul mot du contrat change la décision</title>
+<desc id="d">Dans la règle channel_listed, severity alterne entre warn et error. Avec warn, warning.csv passe avec le code 0. Avec error, le même lot est bloqué avec le code 1.</desc>
+<style>
+text{font-family:Bahnschrift,'DIN Alternate','Roboto Condensed','Arial Narrow',Arial,sans-serif}
+.m text{font-family:Consolas,Menlo,'DejaVu Sans Mono',monospace;font-size:23px;fill:#cfe0e2}
+.m .k{fill:#8fc3cf}
+.w,.sw{opacity:0}.caisse{transform:translateX(700px)}
+.bras{transform-box:view-box;transform-origin:950px 212px}
+.w,.e{transform-box:fill-box;transform-origin:center}
+@keyframes mot-w{0%,45%{opacity:1;transform:scaleY(1)}48%{opacity:1;transform:scaleY(0)}48.1%,97%{opacity:0;transform:scaleY(0)}97.1%{opacity:1;transform:scaleY(0)}100%{opacity:1;transform:scaleY(1)}}
+@keyframes mot-e{0%,48%{opacity:0;transform:scaleY(0)}48.1%{opacity:1;transform:scaleY(0)}51%,94%{opacity:1;transform:scaleY(1)}97%{opacity:1;transform:scaleY(0)}97.1%,100%{opacity:0;transform:scaleY(0)}}
+@keyframes lot{0%{transform:translateX(420px)}10%,20%{transform:translateX(700px)}34%{transform:translateX(1210px)}34.1%,51%{transform:translateX(420px)}61%,92%{transform:translateX(700px)}98%,100%{transform:translateX(420px)}}
+@keyframes leve{0%,17%{transform:rotate(0)}21%,33%{transform:rotate(76deg)}38%,100%{transform:rotate(0)}}
+@keyframes dit-w{0%,10%{opacity:0}12%,44%{opacity:1}46%,100%{opacity:0}}
+@keyframes dit-e{0%,61%{opacity:0}63%,95%{opacity:1}97%,100%{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+.w{animation:mot-w 12s linear infinite both}.e{animation:mot-e 12s linear infinite both}
+.caisse{animation:lot 12s cubic-bezier(.45,0,.3,1) infinite both}.bras{animation:leve 12s ease-in-out infinite both}
+.sw{animation:dit-w 12s linear infinite both}.se{animation:dit-e 12s linear infinite both}
+}
+</style>
+<defs><clipPath id="cadre"><path d="M560 0H1186a14 14 0 0 1 14 14V330H560z"/></clipPath></defs>
+<rect width="1200" height="330" rx="14" fill="#0c262e"/>
+<g class="m" xml:space="preserve">
+<text x="40" y="66"><tspan class="k">- id:</tspan> channel_listed</text>
+<text x="66" y="104"><tspan class="k">kind:</tspan> allowed</text>
+<text x="66" y="142"><tspan class="k">column:</tspan> channel</text>
+<text x="66" y="180"><tspan class="k">values:</tspan> [web, store]</text>
+<text x="66" y="230"><tspan class="k">severity:</tspan></text>
+</g>
+<g class="w"><rect x="206" y="200" width="108" height="44" rx="4" fill="#f2b705"/><text x="260" y="231" font-size="28" font-weight="700" fill="#12343f" text-anchor="middle">warn</text></g>
+<g class="e"><rect x="206" y="200" width="108" height="44" rx="4" fill="#c6362c"/><text x="260" y="231" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">error</text></g>
+<text x="40" y="296" font-size="21" fill="#cfe0e2">Même lot, même code Python. Un mot change.</text>
+<g clip-path="url(#cadre)">
+<path d="M560 0H1200V330H560z" fill="#d5e3e3"/><path d="M560 282H1200V330H560z" fill="#12343f"/>
+<path d="M560 282H1200" stroke="#7fa3ab" stroke-width="5" stroke-dasharray="4 20"/>
+<g class="caisse"><rect y="184" width="170" height="93" rx="4" fill="#fff" stroke="#12343f" stroke-width="5"/><path d="M0 208H170" stroke="#12343f" stroke-width="3"/><text x="85" y="240" font-size="21" font-weight="700" fill="#12343f" text-anchor="middle">warning.csv</text><text x="85" y="264" font-size="17" fill="#12343f" text-anchor="middle">canal mobile</text></g>
+<path d="M950 126V200" stroke="#12343f" stroke-width="10"/><rect x="936" y="198" width="28" height="82" fill="#12343f"/>
+<g class="bras"><rect x="884" y="204" width="66" height="16" fill="#fff" stroke="#12343f" stroke-width="2"/><path d="M888 205h14l-8 14h-10zM918 205h14l-8 14h-14z" fill="#c6362c"/></g>
+<circle cx="950" cy="212" r="11" fill="#f2b705" stroke="#12343f" stroke-width="3"/>
+<rect x="720" y="24" width="400" height="104" rx="6" fill="#0c262e" stroke="#12343f" stroke-width="6"/>
+<text x="920" y="84" font-size="25" fill="#9dbcc3" text-anchor="middle">Contrôle du lot</text>
+<g class="sw"><rect x="726" y="30" width="388" height="92" fill="#f2b705"/><text x="920" y="72" font-size="37" font-weight="700" fill="#12343f" text-anchor="middle">warn, code 0</text><text x="920" y="106" font-size="21" fill="#12343f" text-anchor="middle">Le lot entre, l'écart est signalé</text></g>
+<g class="se"><rect x="726" y="30" width="388" height="92" fill="#c6362c"/><text x="920" y="72" font-size="37" font-weight="700" fill="#fff" text-anchor="middle">fail, code 1</text><text x="920" y="106" font-size="21" fill="#fff" text-anchor="middle">Le lot reste sur le quai</text></g>
+</g>
+</svg>

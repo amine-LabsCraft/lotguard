@@ -36,6 +36,7 @@ La première commande installe exactement les versions inscrites dans `uv.lock`.
 | `lotguard/engine.py` | Lecture des CSV, exécution des règles, statut du lot |
 | `lotguard/__main__.py` | Commande, rapport JSON et code de sortie |
 | `data/*.csv` | Trois lots fictifs et le référentiel `customers.csv` |
+| `docs/index.html` | Simulateur pédagogique en HTML, CSS et JavaScript. Il recopie les règles, le contrôle réel reste en Python |
 | `tests/` | Tests rapides |
 | `mission/recette.py` | Recette figée de 26 cas |
 | `tools/check.py` | Contrôles `base`, `docs` et `final` |

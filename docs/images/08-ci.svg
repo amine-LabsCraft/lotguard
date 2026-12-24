@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 740" role="img" aria-labelledby="t d">
+<title id="t">Intégration continue : les mêmes contrôles à chaque proposition</title>
+<desc id="d">Un push ou une pull request déclenche un runner Ubuntu qui récupère le dépôt, installe uv, installe les dépendances verrouillées puis lance check.py final. Un échec arrête la suite. Les commandes ont été vérifiées localement, le workflow n&#x27;a pas été exécuté sur GitHub.</desc>
+<style>text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#1e293b}.m{font-family:Consolas,Menlo,'DejaVu Sans Mono',monospace}.b{font-weight:700}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1180" height="740" fill="#ffffff"/>
+<text x="30" y="42" font-size="24" class="b" xml:space="preserve">Intégration continue : les mêmes contrôles à chaque proposition</text>
+<rect x="30" y="90" width="190" height="110" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="2"/>
+<text x="44" y="124.7" font-size="16" class="b" style="fill:#312e81" xml:space="preserve">Déclencheur</text>
+<text x="44" y="150.7" font-size="16" class="m" style="fill:#312e81" xml:space="preserve">push</text>
+<text x="44" y="176.7" font-size="16" class="m" style="fill:#312e81" xml:space="preserve">pull_request</text>
+<rect x="290" y="72" width="860" height="330" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="304" y="242.1" font-size="16" style="fill:#1e293b" xml:space="preserve"></text>
+<text x="310" y="104" font-size="17" class="b" xml:space="preserve">Job verify, runner Ubuntu, droits en lecture seule</text>
+<rect x="310" y="124" width="180" height="100" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="324" y="167.0" font-size="16" class="b" style="fill:#0f172a" xml:space="preserve">1. Dépôt</text>
+<text x="324" y="192.0" font-size="16" class="m" style="fill:#0f172a" xml:space="preserve">checkout</text>
+<rect x="520" y="124" width="180" height="100" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="534" y="154.5" font-size="16" class="b" style="fill:#0f172a" xml:space="preserve">2. Outils</text>
+<text x="534" y="179.5" font-size="16" style="fill:#0f172a" xml:space="preserve">uv 0.11.26</text>
+<text x="534" y="204.5" font-size="16" style="fill:#0f172a" xml:space="preserve">Python 3.12</text>
+<polyline points="490,174 516,174" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="730" y="124" width="180" height="100" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="744" y="154.5" font-size="16" class="b" style="fill:#0f172a" xml:space="preserve">3. Dépendances</text>
+<text x="744" y="179.5" font-size="16" class="m" style="fill:#0f172a" xml:space="preserve">uv sync</text>
+<text x="744" y="204.5" font-size="16" class="m" style="fill:#0f172a" xml:space="preserve">--locked</text>
+<polyline points="700,174 726,174" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="940" y="124" width="180" height="100" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="954" y="167.0" font-size="16" class="b" style="fill:#0f172a" xml:space="preserve">4. Contrôle</text>
+<text x="954" y="192.0" font-size="16" class="m" style="fill:#0f172a" xml:space="preserve">check.py final</text>
+<polyline points="910,174 936,174" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="220,145 255,145 255,174 306,174" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="400,224 400,306" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<polyline points="610,224 610,306" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<polyline points="820,224 820,306" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<polyline points="1030,224 1030,306" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="520" y="270" font-size="14" text-anchor="middle" xml:space="preserve">échec</text>
+<text x="730" y="270" font-size="14" text-anchor="middle" xml:space="preserve">échec</text>
+<rect x="310" y="310" width="810" height="70" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="324" y="338.6" font-size="16" class="b" style="fill:#7f1d1d" xml:space="preserve">Échec à une étape : les suivantes ne s&#x27;exécutent pas, le job est rouge</text>
+<text x="324" y="361.6" font-size="16" style="fill:#7f1d1d" xml:space="preserve">Exemple : test_release attend [2, 4, 5] et obtient [2, 4], donc code 1</text>
+<polyline points="1120,174 1165,174 1165,457 1124,457" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1156" y="421" font-size="14" style="fill:#334155" text-anchor="end" xml:space="preserve">succès</text>
+<rect x="700" y="432" width="420" height="50" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="714" y="462.1" font-size="16" class="b" style="fill:#14532d" xml:space="preserve">Job vert : la proposition peut être relue</text>
+<text x="30" y="530" font-size="18" class="b" xml:space="preserve">Dans check.py final, dans cet ordre</text>
+<rect x="30" y="545" width="168" height="48" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="114.0" y="573.4" font-size="15" style="fill:#0f172a" text-anchor="middle" xml:space="preserve">Supports intacts</text>
+<rect x="220" y="545" width="168" height="48" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="304.0" y="573.4" font-size="15" style="fill:#0f172a" text-anchor="middle" xml:space="preserve">Ruff</text>
+<polyline points="198,569 217,569" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="410" y="545" width="168" height="48" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="494.0" y="573.4" font-size="15" style="fill:#0f172a" text-anchor="middle" xml:space="preserve">Tests rapides</text>
+<polyline points="388,569 407,569" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="600" y="545" width="168" height="48" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="684.0" y="573.4" font-size="15" style="fill:#0f172a" text-anchor="middle" xml:space="preserve">Recette</text>
+<polyline points="578,569 597,569" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="790" y="545" width="168" height="48" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="874.0" y="573.4" font-size="15" style="fill:#0f172a" text-anchor="middle" xml:space="preserve">Livrables</text>
+<polyline points="768,569 787,569" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="980" y="545" width="168" height="48" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="1064.0" y="573.4" font-size="15" style="fill:#0f172a" text-anchor="middle" xml:space="preserve">Guide</text>
+<polyline points="958,569 977,569" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="30" y="622" width="545" height="90" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="44" y="659.7" font-size="16" class="b" style="fill:#14532d" xml:space="preserve">En local : exécuté</text>
+<text x="44" y="685.7" font-size="16" style="fill:#14532d" xml:space="preserve">Mêmes commandes uv, sous Windows</text>
+<rect x="605" y="622" width="545" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="619" y="659.7" font-size="16" class="b" style="fill:#78350f" xml:space="preserve">Sur GitHub : prévu, pas encore exécuté</text>
+<text x="619" y="685.7" font-size="16" style="fill:#78350f" xml:space="preserve">Il faudra publier le dépôt pour l&#x27;observer</text>
+</svg>

@@ -1,0 +1,93 @@
+# Le schéma est lui-même écrit en YAML. Son vocabulaire est JSON Schema.
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [version, dataset, checks]
+properties:
+  version:
+    type: integer
+    const: 1
+  dataset:
+    $ref: '#/$defs/name'
+  checks:
+    type: array
+    minItems: 1
+    items:
+      $ref: '#/$defs/check'
+$defs:
+  name:
+    type: string
+    pattern: '^[a-z][a-z0-9_]*$'
+  check:
+    type: object
+    additionalProperties: false
+    required: [id, kind, column, severity]
+    properties:
+      id:
+        $ref: '#/$defs/name'
+      kind:
+        enum: [required, unique, allowed, range, foreign_key]
+      column:
+        $ref: '#/$defs/name'
+      severity:
+        enum: [warn, error]
+      values:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          pattern: '^\S(?:.*\S)?$'
+      min:
+        $ref: '#/$defs/bound'
+      max:
+        $ref: '#/$defs/bound'
+      reference:
+        $ref: '#/$defs/reference'
+    # Une option est obligatoire pour sa règle et interdite (false) pour les autres.
+    # required: [kind] évite que la condition réussisse sur un champ kind absent.
+    allOf:
+      - if:
+          required: [kind]
+          properties:
+            kind:
+              const: allowed
+        then:
+          required: [values]
+        else:
+          properties:
+            values: false
+      - if:
+          required: [kind]
+          properties:
+            kind:
+              const: range
+        then:
+          required: [min, max]
+        else:
+          properties:
+            min: false
+            max: false
+      - if:
+          required: [kind]
+          properties:
+            kind:
+              const: foreign_key
+        then:
+          required: [reference]
+        else:
+          properties:
+            reference: false
+  bound:
+    type: integer
+    minimum: 0
+  reference:
+    type: object
+    additionalProperties: false
+    required: [file, column]
+    properties:
+      file:
+        type: string
+        pattern: '^[a-z][a-z0-9_]*[.]csv$'
+      column:
+        $ref: '#/$defs/name'

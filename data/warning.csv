@@ -1,0 +1,2 @@
+order_id,customer_id,amount_cents,status,channel
+A01,C01,999,paid,mobile

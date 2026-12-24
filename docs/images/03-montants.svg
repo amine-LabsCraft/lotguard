@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 660" role="img" aria-labelledby="t d">
+<title id="t">Montants : le format d&#x27;abord, les bornes ensuite</title>
+<desc id="d">Une cellule doit contenir de 1 à 18 chiffres ASCII, puis être comprise entre 0 et 50000 inclus. 12.5 et -5 échouent au format, 50001 dépasse le plafond.</desc>
+<style>text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#1e293b}.m{font-family:Consolas,Menlo,'DejaVu Sans Mono',monospace}.b{font-weight:700}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1180" height="660" fill="#ffffff"/>
+<text x="30" y="42" font-size="24" class="b" xml:space="preserve">Montants : le format d&#x27;abord, les bornes ensuite</text>
+<rect x="30" y="80" width="220" height="90" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+<text x="44" y="118.6" font-size="16" class="b" style="fill:#164e63" xml:space="preserve">Cellule CSV</text>
+<text x="44" y="141.6" font-size="16" style="fill:#164e63" xml:space="preserve">amount_cents, en texte</text>
+<rect x="360" y="80" width="330" height="90" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="374" y="118.6" font-size="16" class="b" style="fill:#0f172a" xml:space="preserve">1. Format</text>
+<text x="374" y="141.6" font-size="16" style="fill:#0f172a" xml:space="preserve">1 à 18 chiffres de 0 à 9 ?</text>
+<rect x="800" y="80" width="350" height="90" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="814" y="118.6" font-size="16" class="b" style="fill:#0f172a" xml:space="preserve">2. Bornes incluses</text>
+<text x="814" y="141.6" font-size="16" style="fill:#0f172a" xml:space="preserve">min ≤ nombre ≤ max ?</text>
+<polyline points="250,125 356,125" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="690,125 796,125" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="743" y="113" font-size="14" style="fill:#334155" text-anchor="middle" xml:space="preserve">oui</text>
+<rect x="360" y="230" width="330" height="110" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="374" y="263.9" font-size="16" class="b" style="fill:#7f1d1d" xml:space="preserve">Non : violation avant comparaison</text>
+<text x="374" y="290.9" font-size="16" class="m" style="fill:#7f1d1d" xml:space="preserve">12.5   -5   1e0   vide</text>
+<text x="374" y="317.9" font-size="16" style="fill:#7f1d1d" xml:space="preserve">Aucun nombre n&#x27;est calculé</text>
+<polyline points="525,170 525,226" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="538" y="204" font-size="14" style="fill:#334155" xml:space="preserve">non</text>
+<rect x="800" y="230" width="165" height="110" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="814" y="263.9" font-size="16" class="b" style="fill:#14532d" xml:space="preserve">Oui : valide</text>
+<text x="814" y="290.9" font-size="16" class="m" style="fill:#14532d" xml:space="preserve">0</text>
+<text x="814" y="317.9" font-size="16" class="m" style="fill:#14532d" xml:space="preserve">50000</text>
+<rect x="985" y="230" width="165" height="110" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="999" y="277.4" font-size="16" class="b" style="fill:#7f1d1d" xml:space="preserve">Non : violation</text>
+<text x="999" y="304.4" font-size="16" class="m" style="fill:#7f1d1d" xml:space="preserve">50001</text>
+<polyline points="882,170 882,226" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="895" y="204" font-size="14" style="fill:#334155" xml:space="preserve">oui</text>
+<polyline points="1067,170 1067,226" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1080" y="204" font-size="14" style="fill:#334155" xml:space="preserve">non</text>
+<text x="30" y="398" font-size="19" class="b" xml:space="preserve">La droite des montants valides (échelle non respectée)</text>
+<line x1="60" y1="480" x2="1120" y2="480" stroke="#94a3b8" stroke-width="3"/>
+<line x1="240" y1="480" x2="860" y2="480" stroke="#15803d" stroke-width="9"/>
+<circle cx="240" cy="480" r="11" fill="#15803d"/>
+<circle cx="860" cy="480" r="11" fill="#15803d"/>
+<circle cx="980" cy="480" r="11" fill="#b91c1c"/>
+<text x="240" y="455" font-size="18" class="m b" style="fill:#14532d" text-anchor="middle" xml:space="preserve">0</text>
+<text x="240" y="516" font-size="16" text-anchor="middle" xml:space="preserve">min, incluse</text>
+<text x="550" y="455" font-size="17" class="b" style="fill:#14532d" text-anchor="middle" xml:space="preserve">acceptés</text>
+<text x="860" y="455" font-size="18" class="m b" style="fill:#14532d" text-anchor="middle" xml:space="preserve">50000</text>
+<text x="860" y="516" font-size="16" text-anchor="middle" xml:space="preserve">max, incluse</text>
+<text x="980" y="455" font-size="18" class="m b" style="fill:#7f1d1d" text-anchor="middle" xml:space="preserve">50001</text>
+<text x="980" y="538" font-size="16" text-anchor="middle" xml:space="preserve">un centime de trop</text>
+<rect x="30" y="570" width="1120" height="66" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="50" y="609" font-size="17" xml:space="preserve">Lot incident  →  -5 (position 2), 50001 (position 4), 12.5 (position 5)  →  amount_valid: [2, 4, 5]</text>
+</svg>

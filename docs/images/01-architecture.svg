@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 600" role="img" aria-labelledby="t d">
+<title id="t">LotGuard : du contrat YAML à la décision de chargement</title>
+<desc id="d">Le contrat YAML est validé par config.py, le CSV est lu par engine.py qui applique les règles. Le rapport JSON donne le code 0 ou 1. Une entrée invalide donne le code 2.</desc>
+<style>text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#1e293b}.m{font-family:Consolas,Menlo,'DejaVu Sans Mono',monospace}.b{font-weight:700}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1180" height="600" fill="#ffffff"/>
+<text x="30" y="42" font-size="24" class="b" xml:space="preserve">LotGuard : du contrat YAML à la décision de chargement</text>
+<rect x="30" y="80" width="240" height="120" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="2"/>
+<text x="44" y="122.1" font-size="16" class="b" style="fill:#312e81" xml:space="preserve">1. Les règles</text>
+<text x="44" y="145.1" font-size="16" class="m" style="fill:#312e81" xml:space="preserve">contracts/*.yaml</text>
+<text x="44" y="168.1" font-size="16" style="fill:#312e81" xml:space="preserve">Ce qui est acceptable</text>
+<rect x="340" y="80" width="240" height="120" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="354" y="110.6" font-size="16" class="b" style="fill:#0f172a" xml:space="preserve">2. Validation</text>
+<text x="354" y="133.6" font-size="16" class="m" style="fill:#0f172a" xml:space="preserve">config.py</text>
+<text x="354" y="156.6" font-size="16" style="fill:#0f172a" xml:space="preserve">Lecture sûre, schéma,</text>
+<text x="354" y="179.6" font-size="16" style="fill:#0f172a" xml:space="preserve">cohérence</text>
+<rect x="30" y="290" width="240" height="130" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+<text x="44" y="325.6" font-size="16" class="b" style="fill:#164e63" xml:space="preserve">3. Les données</text>
+<text x="44" y="348.6" font-size="16" class="m" style="fill:#164e63" xml:space="preserve">data/incident.csv</text>
+<text x="44" y="371.6" font-size="16" class="m" style="fill:#164e63" xml:space="preserve">data/customers.csv</text>
+<text x="44" y="394.6" font-size="16" style="fill:#164e63" xml:space="preserve">Cellules en texte</text>
+<rect x="340" y="290" width="240" height="130" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="354" y="325.6" font-size="16" class="b" style="fill:#0f172a" xml:space="preserve">4. Exécution</text>
+<text x="354" y="348.6" font-size="16" class="m" style="fill:#0f172a" xml:space="preserve">engine.py</text>
+<text x="354" y="371.6" font-size="16" style="fill:#0f172a" xml:space="preserve">Chaque règle parcourt</text>
+<text x="354" y="394.6" font-size="16" style="fill:#0f172a" xml:space="preserve">tous les enregistrements</text>
+<rect x="680" y="290" width="200" height="130" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="694" y="325.6" font-size="16" class="b" style="fill:#0f172a" xml:space="preserve">5. Rapport JSON</text>
+<text x="694" y="348.6" font-size="16" class="m" style="fill:#0f172a" xml:space="preserve">__main__.py</text>
+<text x="694" y="371.6" font-size="16" style="fill:#0f172a" xml:space="preserve">status, checks,</text>
+<text x="694" y="394.6" font-size="16" style="fill:#0f172a" xml:space="preserve">failed_rows</text>
+<rect x="950" y="262" width="200" height="84" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="964" y="297.6" font-size="16" class="b" style="fill:#14532d" xml:space="preserve">Code 0 : charger</text>
+<text x="964" y="320.6" font-size="16" style="fill:#14532d" xml:space="preserve">pass ou warn</text>
+<rect x="950" y="364" width="200" height="84" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="964" y="399.6" font-size="16" class="b" style="fill:#7f1d1d" xml:space="preserve">Code 1 : bloquer</text>
+<text x="964" y="422.6" font-size="16" style="fill:#7f1d1d" xml:space="preserve">fail</text>
+<rect x="680" y="80" width="470" height="120" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+<text x="694" y="122.1" font-size="16" class="b" style="fill:#581c87" xml:space="preserve">Code 2 : corriger l&#x27;entrée puis relancer</text>
+<text x="694" y="145.1" font-size="16" style="fill:#581c87" xml:space="preserve">Contrat invalide ou fichier inexploitable</text>
+<text x="694" y="168.1" font-size="16" style="fill:#581c87" xml:space="preserve">stdout vide, diagnostic sur stderr</text>
+<polyline points="270,140 336,140" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="270,355 336,355" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="430,200 430,286" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="442" y="250" font-size="14" style="fill:#334155" xml:space="preserve">règles validées</text>
+<polyline points="580,355 676,355" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="628" y="343" font-size="14" style="fill:#334155" text-anchor="middle" xml:space="preserve">positions</text>
+<polyline points="880,335 915,335 915,304 946,304" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="880,375 915,375 915,406 946,406" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="580,115 676,115" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="628" y="103" font-size="14" style="fill:#334155" text-anchor="middle" xml:space="preserve">invalide</text>
+<polyline points="580,310 625,310 625,170 676,170" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="635" y="240" font-size="14" style="fill:#334155" xml:space="preserve">illisible</text>
+<rect x="30" y="480" width="1120" height="90" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="50" y="512" font-size="17" class="b" xml:space="preserve">Exemple suivi : l&#x27;identifiant A01 du deuxième enregistrement</text>
+<text x="50" y="546" font-size="16" xml:space="preserve">A01 déjà vu à l&#x27;enregistrement 1  →  règle order_once  →  failed_rows: [2]  →  status: fail  →  code 1</text>
+</svg>

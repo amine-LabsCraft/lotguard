@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 700" role="img" aria-labelledby="t d">
+<title id="t">Lire le contrat : un mapping, une liste, des scalaires typés</title>
+<desc id="d">Le contrat est un mapping racine. checks contient une liste de règles. min: 0 est accepté, alors que la chaîne &quot;0&quot;, true et 0.0 sont refusés avec le code 2.</desc>
+<style>text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#1e293b}.m{font-family:Consolas,Menlo,'DejaVu Sans Mono',monospace}.b{font-weight:700}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1180" height="700" fill="#ffffff"/>
+<text x="30" y="42" font-size="24" class="b" xml:space="preserve">Lire le contrat : un mapping, une liste, des scalaires typés</text>
+<rect x="30" y="70" width="500" height="350" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="2"/>
+<text x="54" y="102" font-size="17" class="m" style="fill:#312e81" xml:space="preserve">version: 1</text>
+<text x="54" y="129" font-size="17" class="m" style="fill:#312e81" xml:space="preserve">dataset: orders</text>
+<text x="54" y="156" font-size="17" class="m b" style="fill:#312e81" xml:space="preserve">checks:</text>
+<text x="54" y="183" font-size="17" class="m b" style="fill:#312e81" xml:space="preserve">  - id: order_present</text>
+<text x="54" y="210" font-size="17" class="m" style="fill:#312e81" xml:space="preserve">    kind: required</text>
+<text x="54" y="237" font-size="17" class="m" style="fill:#312e81" xml:space="preserve">    ...</text>
+<text x="54" y="264" font-size="17" class="m b" style="fill:#312e81" xml:space="preserve">  - id: amount_valid</text>
+<text x="54" y="291" font-size="17" class="m" style="fill:#312e81" xml:space="preserve">    kind: range</text>
+<text x="54" y="318" font-size="17" class="m" style="fill:#312e81" xml:space="preserve">    column: amount_cents</text>
+<text x="54" y="345" font-size="17" class="m b" style="fill:#312e81" xml:space="preserve">    min: 0</text>
+<text x="54" y="372" font-size="17" class="m" style="fill:#312e81" xml:space="preserve">    max: 50000</text>
+<text x="54" y="399" font-size="17" class="m" style="fill:#312e81" xml:space="preserve">    severity: error</text>
+<rect x="650" y="70" width="500" height="72" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="664" y="99.6" font-size="16" class="b" style="fill:#1e293b" xml:space="preserve">Mapping racine : des paires clé: valeur</text>
+<text x="664" y="122.6" font-size="16" style="fill:#1e293b" xml:space="preserve">Trois clés, toute autre est refusée</text>
+<rect x="650" y="160" width="500" height="72" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="664" y="189.6" font-size="16" class="b" style="fill:#1e293b" xml:space="preserve">Séquence : checks est une liste ordonnée</text>
+<text x="664" y="212.6" font-size="16" style="fill:#1e293b" xml:space="preserve">Chaque tiret ouvre une nouvelle règle</text>
+<rect x="650" y="250" width="500" height="72" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="664" y="279.6" font-size="16" class="b" style="fill:#1e293b" xml:space="preserve">Règle : un mapping dans la liste</text>
+<text x="664" y="302.6" font-size="16" style="fill:#1e293b" xml:space="preserve">Même indentation = mêmes champs de la règle</text>
+<rect x="650" y="340" width="500" height="80" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="664" y="373.6" font-size="16" class="b" style="fill:#1e293b" xml:space="preserve">Scalaire : une valeur avec un type</text>
+<text x="664" y="396.6" font-size="16" style="fill:#1e293b" xml:space="preserve">0 est un nombre, &quot;0&quot; est du texte</text>
+<polyline points="646,106 230,96" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="646,196 170,150" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="646,286 310,258" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="646,380 170,339" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="30" y="468" font-size="19" class="b" xml:space="preserve">Quatre écritures de min, quatre résultats observés</text>
+<rect x="30" y="490" width="270" height="130" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="44" y="520.4" font-size="17" class="b m" style="fill:#14532d" xml:space="preserve">min: 0</text>
+<text x="44" y="547.4" font-size="17" style="fill:#14532d" xml:space="preserve">Entier YAML</text>
+<text x="44" y="574.4" font-size="17" class="b" style="fill:#14532d" xml:space="preserve">Accepté</text>
+<text x="44" y="601.4" font-size="17" style="fill:#14532d" xml:space="preserve">La règle s&#x27;exécute</text>
+<rect x="313" y="490" width="270" height="130" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="327" y="520.4" font-size="17" class="b m" style="fill:#7f1d1d" xml:space="preserve">min: &quot;0&quot;</text>
+<text x="327" y="547.4" font-size="17" style="fill:#7f1d1d" xml:space="preserve">Chaîne citée</text>
+<text x="327" y="574.4" font-size="17" class="b" style="fill:#7f1d1d" xml:space="preserve">Refusé, code 2</text>
+<text x="327" y="601.4" font-size="17" style="fill:#7f1d1d" xml:space="preserve">Vu par schema.yaml</text>
+<rect x="597" y="490" width="270" height="130" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="611" y="520.4" font-size="17" class="b m" style="fill:#7f1d1d" xml:space="preserve">min: true</text>
+<text x="611" y="547.4" font-size="17" style="fill:#7f1d1d" xml:space="preserve">Booléen</text>
+<text x="611" y="574.4" font-size="17" class="b" style="fill:#7f1d1d" xml:space="preserve">Refusé, code 2</text>
+<text x="611" y="601.4" font-size="17" style="fill:#7f1d1d" xml:space="preserve">Vu par schema.yaml</text>
+<rect x="880" y="490" width="270" height="130" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="894" y="520.4" font-size="17" class="b m" style="fill:#7f1d1d" xml:space="preserve">min: 0.0</text>
+<text x="894" y="547.4" font-size="17" style="fill:#7f1d1d" xml:space="preserve">Flottant</text>
+<text x="894" y="574.4" font-size="17" class="b" style="fill:#7f1d1d" xml:space="preserve">Refusé, code 2</text>
+<text x="894" y="601.4" font-size="17" style="fill:#7f1d1d" xml:space="preserve">Vu par config.py</text>
+<text x="30" y="662" font-size="16" xml:space="preserve">JSON Schema tient 0.0 pour un entier mathématique. config.py ajoute donc le contrôle du type réel.</text>
+</svg>

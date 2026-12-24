@@ -1,0 +1,4 @@
+order_id,customer_id,amount_cents,status,channel
+A01,C01,0,paid,web
+A02,C02,1299,pending,store
+A03,C03,50000,refunded,web

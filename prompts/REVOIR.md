@@ -1,0 +1,5 @@
+# Revue après réalisation
+
+Contrôle aussi la documentation globale depuis le README. Vérifie que chaque partie créée dispose d’une image distincte intégrée au bon chapitre et expliquée par un exemple reproductible. Compare les légendes aux tests, ouvre les illustrations si possible et signale les erreurs de lecture ou les rendus non vérifiés. Lance `uv run --locked python tools/check.py docs`.
+
+Relis CLAUDE.md, mission/SPEC.md et .claude/skills/lotguard-preuve/SKILL.md. Fais une revue indépendante en français, sans modifier les sources ni le cahier des charges. Exécute la vérification finale. Vérifie avec des copies temporaires qu’un changement YAML seul modifie la décision, qu’un client inconnu et un fichier de référence manquant donnent des codes distincts et qu’un zéro initial reste significatif. Pour chaque écart, indique fichier, ligne, impact, reproduction et correction minimale suggérée. Termine par trois questions d’entretien de difficulté progressive. Attends mes réponses avant de donner le corrigé.

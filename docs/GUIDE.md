@@ -75,3 +75,33 @@ uv run --locked python -m pytest -q tests/test_v2_range.py -k "cell or decision"
 Résultat observé : `14 passed`. Le dernier test change seulement `max` de 20 à 15, et le même lot passe de `pass` à `fail`.
 
 **Erreur fréquente** : écrire `max: 500` en pensant en euros. L'unité est le centime, donc 500 limite les commandes à 5 €. Correction : écrire `50000` pour 500 €.
+
+## Clients
+
+![Les clés client du lot sont rapprochées du référentiel et C99 ne trouve aucune correspondance](images/04-clients.svg)
+
+**Lecture de la figure** : chaque flèche part d'une cellule `customer_id` du lot et rejoint la même clé dans `data/customers.csv`. `C01` sert deux fois, ce qui est permis. `C99` ne rejoint rien.
+
+Valeur suivie : `C99`, au deuxième enregistrement. Le référentiel est sain et ne contient pas ce client, donc la commande est fausse : `customer_exists` signale `[2]` et le code vaut 1. Si le fichier `customers.csv` manquait, l'outil ne pourrait juger aucune commande. Le code serait 2, même pour une règle `warn`.
+
+En YAML, `reference` est un **mapping imbriqué** : ses deux clés sont indentées d'un niveau de plus.
+
+```yaml
+- id: customer_exists
+  kind: foreign_key
+  column: customer_id
+  reference:
+    file: customers.csv    # nom simple, sans chemin
+    column: customer_id
+  severity: error
+```
+
+La fonction `reference_keys` de `lotguard/engine.py` cherche le fichier à côté du CSV contrôlé, jamais à côté du contrat. Elle refuse un lien qui sort de ce répertoire. Elle lit le référentiel une fois par règle et range les clés dans un `set`, dont la recherche ne ralentit pas avec le nombre de clients.
+
+```powershell
+uv run --locked python -m pytest -q tests/test_v2_foreign_key.py
+```
+
+Résultat observé sous Windows : `9 passed, 3 skipped`. Les trois tests ignorés créent des liens symboliques, ce que Windows interdit sans privilège. Un test de jonction Windows vérifie sur place le refus d'un lien sortant.
+
+**Erreur fréquente** : retirer l'indentation de `file` et `column` sous `reference`. La clé `column` devient alors un doublon de celle de la règle et la lecture s'arrête avec le code 2. Correction : indenter les deux lignes de deux espaces de plus que `reference`.

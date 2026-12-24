@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" role="img" aria-labelledby="t d">
+<title id="t">Clients : chaque clé du lot doit exister dans le référentiel</title>
+<desc id="d">Les clés C01, C02 et C03 du lot sont trouvées dans customers.csv. C99 est absente : violation, code 1. Un référentiel absent, vide ou avec des clés en double donne le code 2.</desc>
+<style>text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#1e293b}.m{font-family:Consolas,Menlo,'DejaVu Sans Mono',monospace}.b{font-weight:700}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1180" height="760" fill="#ffffff"/>
+<text x="30" y="42" font-size="24" class="b" xml:space="preserve">Clients : chaque clé du lot doit exister dans le référentiel</text>
+<text x="30" y="86" font-size="18" class="b" style="fill:#164e63" xml:space="preserve">Lot : data/incident.csv</text>
+<text x="30" y="110" font-size="16" xml:space="preserve">colonne customer_id</text>
+<text x="700" y="86" font-size="18" class="b" style="fill:#164e63" xml:space="preserve">Référentiel : data/customers.csv</text>
+<text x="700" y="110" font-size="16" xml:space="preserve">colonne customer_id, clés uniques et non vides</text>
+<rect x="30" y="126" width="250" height="44" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+<text x="44" y="153.1" font-size="18" class="m" style="fill:#164e63" xml:space="preserve">1.  C01</text>
+<rect x="30" y="182" width="250" height="44" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="44" y="209.1" font-size="18" class="m" style="fill:#7f1d1d" xml:space="preserve">2.  C99</text>
+<rect x="30" y="238" width="250" height="44" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+<text x="44" y="265.1" font-size="18" class="m" style="fill:#164e63" xml:space="preserve">3.  C02</text>
+<rect x="30" y="294" width="250" height="44" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+<text x="44" y="321.1" font-size="18" class="m" style="fill:#164e63" xml:space="preserve">4.  C03</text>
+<rect x="30" y="350" width="250" height="44" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+<text x="44" y="377.1" font-size="18" class="m" style="fill:#164e63" xml:space="preserve">5.  C01</text>
+<rect x="700" y="142" width="250" height="52" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+<text x="714" y="173.1" font-size="18" class="m" style="fill:#164e63" xml:space="preserve">C01</text>
+<rect x="700" y="230" width="250" height="52" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+<text x="714" y="261.1" font-size="18" class="m" style="fill:#164e63" xml:space="preserve">C02</text>
+<rect x="700" y="318" width="250" height="52" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+<text x="714" y="349.1" font-size="18" class="m" style="fill:#164e63" xml:space="preserve">C03</text>
+<polyline points="280,148 696,160" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="280,260 696,256" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="280,316 696,344" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="280,372 696,176" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="280,204 364,204" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<rect x="368" y="184" width="205" height="40" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="382" y="209.1" font-size="15" class="b" style="fill:#7f1d1d" xml:space="preserve">C99 : aucune clé égale</text>
+<text x="30" y="440" font-size="16" xml:space="preserve">C01 apparaît deux fois dans le lot : c&#x27;est permis, un client peut commander plusieurs fois.</text>
+<text x="30" y="480" font-size="19" class="b" xml:space="preserve">Deux problèmes, deux codes</text>
+<rect x="30" y="500" width="545" height="130" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="44" y="530.4" font-size="16" class="b" style="fill:#7f1d1d" xml:space="preserve">Client inconnu : la commande est fausse</text>
+<text x="44" y="557.4" font-size="16" style="fill:#7f1d1d" xml:space="preserve">C99 est absent d&#x27;un référentiel sain</text>
+<text x="44" y="584.4" font-size="16" class="m" style="fill:#7f1d1d" xml:space="preserve">customer_exists: [2]</text>
+<text x="44" y="611.4" font-size="16" class="b" style="fill:#7f1d1d" xml:space="preserve">Code 1 si severity: error, avec rapport</text>
+<rect x="605" y="500" width="545" height="130" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+<text x="619" y="530.4" font-size="16" class="b" style="fill:#581c87" xml:space="preserve">Référentiel invalide : impossible de juger</text>
+<text x="619" y="557.4" font-size="16" style="fill:#581c87" xml:space="preserve">Fichier absent, sans clé, clé vide ou en double</text>
+<text x="619" y="584.4" font-size="16" style="fill:#581c87" xml:space="preserve">Lien qui sort du répertoire du lot</text>
+<text x="619" y="611.4" font-size="16" class="b" style="fill:#581c87" xml:space="preserve">Code 2, diagnostic sur stderr</text>
+<rect x="30" y="656" width="1120" height="74" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="50" y="700" font-size="17" xml:space="preserve">Les clés restent du texte : &quot;007&quot; et &quot;7&quot; sont deux clés différentes.</text>
+</svg>

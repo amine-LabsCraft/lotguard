@@ -105,13 +105,15 @@ def test_only_yaml_changes_the_decision(tmp_path):
     assert decisions == [("pass", []), ("fail", [2])]
 
 
-@pytest.mark.parametrize("option", ["min: 0", "max: 1", "reference: {file: a.csv, column: b}"])
-def test_known_option_on_the_wrong_rule(tmp_path, option):
+@pytest.mark.parametrize(
+    "option", ["values: [x]", "min: 0", "max: 1", "reference: {file: a.csv, column: b}"]
+)
+def test_known_option_on_the_wrong_rule_is_named(tmp_path, option):
     path = tmp_path / "wrong.yaml"
     path.write_text(
         "version: 1\ndataset: stock\nchecks:\n"
         f"  - {{id: a, kind: required, column: b, severity: warn, {option}}}\n",
         encoding="utf-8",
     )
-    with pytest.raises(ValueError, match=r"checks\[0\]"):
+    with pytest.raises(ValueError, match=rf"checks\[0\] — '{option.split(':')[0]}' "):
         load_contract(path)

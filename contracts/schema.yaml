@@ -44,7 +44,7 @@ $defs:
         $ref: '#/$defs/bound'
       reference:
         $ref: '#/$defs/reference'
-    # Une option est obligatoire pour sa règle et interdite (false) pour les autres.
+    # Une option est obligatoire pour sa règle et interdite pour les autres.
     # required: [kind] évite que la condition réussisse sur un champ kind absent.
     allOf:
       - if:
@@ -55,8 +55,9 @@ $defs:
         then:
           required: [values]
         else:
-          properties:
-            values: false
+          propertyNames:
+            not:
+              enum: [values]
       - if:
           required: [kind]
           properties:
@@ -65,9 +66,9 @@ $defs:
         then:
           required: [min, max]
         else:
-          properties:
-            min: false
-            max: false
+          propertyNames:
+            not:
+              enum: [min, max]
       - if:
           required: [kind]
           properties:
@@ -76,8 +77,9 @@ $defs:
         then:
           required: [reference]
         else:
-          properties:
-            reference: false
+          propertyNames:
+            not:
+              enum: [reference]
   bound:
     type: integer
     minimum: 0
